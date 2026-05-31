@@ -1,120 +1,198 @@
 import { motion } from "framer-motion";
 import { SiGithub, SiInstagram } from "react-icons/si";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
+const container = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.13, delayChildren: 0.2 } },
 };
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
+const wordReveal = {
+  hidden: { opacity: 0, y: 40, clipPath: "inset(0 0 100% 0)" },
+  visible: { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)", transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+};
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
 export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Ambient bg glow */}
-      <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-[#06B6D4]/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#7C3AED]/10 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-6 w-full pt-24 pb-16">
+      <div className="max-w-6xl mx-auto px-6 w-full pt-24 pb-16 relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-6 items-center">
 
           {/* Left — Text */}
           <motion.div
-            variants={containerVariants}
+            variants={container}
             initial="hidden"
             animate="visible"
             className="flex flex-col gap-6"
           >
-            <motion.div variants={itemVariants}>
-              <span className="inline-flex items-center gap-2 text-xs font-mono text-[#94A3B8] border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.03]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            {/* Badge */}
+            <motion.div variants={fadeUp}>
+              <motion.span
+                className="inline-flex items-center gap-2 text-xs font-mono text-[#94A3B8] border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.03]"
+                animate={{ boxShadow: ["0 0 0px rgba(6,182,212,0)", "0 0 12px rgba(6,182,212,0.2)", "0 0 0px rgba(6,182,212,0)"] }}
+                transition={{ duration: 2.5, repeat: Infinity }}
+              >
+                <motion.span
+                  className="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                  animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                />
                 Available for Hire ✦
-              </span>
+              </motion.span>
             </motion.div>
 
-            <motion.h1
-              variants={itemVariants}
-              className="text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-[1.05] tracking-tight"
-            >
-              Bridging the gap between{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#06B6D4]">
-                Logic & Artistry.
-              </span>
-            </motion.h1>
+            {/* Headline — word-by-word reveal */}
+            <div className="overflow-hidden">
+              <motion.h1
+                className="text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-[1.05] tracking-tight"
+                variants={container}
+                initial="hidden"
+                animate="visible"
+              >
+                {["Bridging", "the gap", "between"].map((word, i) => (
+                  <motion.span key={i} variants={wordReveal} className="block">{word}</motion.span>
+                ))}
+                <motion.span
+                  variants={wordReveal}
+                  className="block text-transparent bg-clip-text"
+                  style={{ backgroundImage: "linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%)" }}
+                  animate={{
+                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                  }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
+                >
+                  Logic & Artistry.
+                </motion.span>
+              </motion.h1>
+            </div>
 
-            <motion.p variants={itemVariants} className="text-sm text-[#94A3B8] font-sans leading-relaxed max-w-md">
+            {/* Subtitle */}
+            <motion.p variants={fadeUp} className="text-sm text-[#94A3B8] font-sans leading-relaxed max-w-md">
               <span className="text-white font-medium">Graphic Designer</span> | crafting high-end digital experiences.
               I turn complex problems into elegant, performant, and visually striking interfaces.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="flex items-center gap-3 pt-2">
-              <a
+            {/* CTA Buttons */}
+            <motion.div variants={fadeUp} className="flex items-center gap-3 pt-2">
+              <motion.a
                 href="#projects"
-                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] text-white px-6 py-2.5 text-sm font-semibold hover:opacity-90 transition-opacity"
+                whileHover={{ scale: 1.04, boxShadow: "0 0 20px rgba(124,58,237,0.5)" }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] text-white px-6 py-2.5 text-sm font-semibold"
                 data-testid="link-view-work"
               >
                 View Work
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href="#contact"
-                className="inline-flex items-center justify-center rounded-full border border-white/15 text-white px-6 py-2.5 text-sm font-semibold hover:bg-white/5 transition-colors"
+                whileHover={{ scale: 1.04, borderColor: "rgba(255,255,255,0.3)", backgroundColor: "rgba(255,255,255,0.06)" }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center justify-center rounded-full border border-white/15 text-white px-6 py-2.5 text-sm font-semibold transition-colors"
                 data-testid="link-contact-me"
               >
                 Contact Me
-              </a>
+              </motion.a>
             </motion.div>
 
-            <motion.div variants={itemVariants} className="flex items-center gap-4 pt-2">
-              <a href="#" className="text-[#475569] hover:text-white transition-colors" data-testid="link-github">
-                <SiGithub size={20} />
-              </a>
-              <a href="#" className="text-[#475569] hover:text-white transition-colors" data-testid="link-instagram">
-                <SiInstagram size={20} />
-              </a>
+            {/* Social links */}
+            <motion.div variants={fadeUp} className="flex items-center gap-4 pt-2">
+              {[
+                { icon: SiGithub, href: "#", testId: "link-github" },
+                { icon: SiInstagram, href: "#", testId: "link-instagram" },
+              ].map(({ icon: Icon, href, testId }, i) => (
+                <motion.a
+                  key={i}
+                  href={href}
+                  data-testid={testId}
+                  whileHover={{ scale: 1.2, color: "#ffffff", y: -2 }}
+                  className="text-[#475569] transition-colors"
+                >
+                  <Icon size={20} />
+                </motion.a>
+              ))}
             </motion.div>
           </motion.div>
 
           {/* Right — 3D Orb */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-            className="flex justify-center lg:justify-end"
+            initial={{ opacity: 0, scale: 0.7, rotate: -10 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 1.1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="flex justify-center lg:justify-end relative z-10"
           >
             <div className="relative w-72 h-72 md:w-[380px] md:h-[380px]">
-              {/* Outer glow halo */}
-              <div className="absolute inset-[-20%] rounded-full bg-gradient-to-br from-[#7C3AED]/20 via-transparent to-[#06B6D4]/20 blur-2xl animate-pulse-slow" />
+              {/* Outer animated halo rings */}
+              {[1.25, 1.15, 1.07].map((scale, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute inset-0 rounded-full border border-white/[0.04]"
+                  style={{ transform: `scale(${scale})` }}
+                  animate={{ opacity: [0.3, 0.6, 0.3], scale: [scale, scale + 0.03, scale] }}
+                  transition={{ duration: 3 + i, repeat: Infinity, delay: i * 0.7, ease: "easeInOut" }}
+                />
+              ))}
 
-              {/* Orb shell */}
-              <div className="absolute inset-0 rounded-full overflow-hidden animate-float" style={{ animationDuration: "5s" }}>
-                {/* Base sphere */}
+              {/* Outer pulse glow */}
+              <motion.div
+                className="absolute inset-[-15%] rounded-full"
+                style={{ background: "radial-gradient(circle, rgba(6,182,212,0.12) 0%, rgba(124,58,237,0.08) 50%, transparent 70%)" }}
+                animate={{ scale: [1, 1.08, 1], opacity: [0.6, 1, 0.6] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              />
+
+              {/* Orb body — floats */}
+              <motion.div
+                className="absolute inset-0 rounded-full overflow-hidden"
+                animate={{ y: [0, -18, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                {/* Base dark sphere */}
                 <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#1a1a2e] via-[#0d0d1a] to-[#0A0A0F]" />
-                {/* Cyan highlight top-left */}
-                <div className="absolute top-[8%] left-[12%] w-[55%] h-[45%] rounded-full bg-[#06B6D4]/25 blur-2xl" />
-                {/* Purple glow bottom-right */}
-                <div className="absolute bottom-[10%] right-[8%] w-[50%] h-[40%] rounded-full bg-[#7C3AED]/30 blur-2xl" />
-                {/* Hot pink accent */}
-                <div className="absolute top-[30%] right-[15%] w-[30%] h-[30%] rounded-full bg-[#EC4899]/20 blur-xl" />
-                {/* Bright center core */}
-                <div className="absolute top-[20%] left-[25%] w-[25%] h-[25%] rounded-full bg-white/10 blur-lg" />
-                {/* Inner gloss ring */}
-                <div className="absolute inset-[15%] rounded-full border border-white/5" />
-                {/* Outer rim */}
-                <div className="absolute inset-0 rounded-full border border-white/[0.06]" />
-                {/* Scan line shimmer */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.04] via-transparent to-transparent" />
-              </div>
 
-              {/* Rotating gradient ring around the orb */}
-              <div
-                className="absolute inset-[-6px] rounded-full animate-spin-slow"
+                {/* Rotating cyan sweep */}
+                <motion.div
+                  className="absolute inset-0 rounded-full"
+                  style={{ background: "conic-gradient(from 0deg, transparent 0%, rgba(6,182,212,0.3) 25%, transparent 50%)" }}
+                  animate={{ rotate: [0, 360] }}
+                  transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                />
+                {/* Rotating purple sweep (counter) */}
+                <motion.div
+                  className="absolute inset-0 rounded-full"
+                  style={{ background: "conic-gradient(from 180deg, transparent 0%, rgba(124,58,237,0.25) 25%, transparent 50%)" }}
+                  animate={{ rotate: [0, -360] }}
+                  transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+                />
+
+                {/* Highlight blobs */}
+                <div className="absolute top-[8%] left-[12%] w-[55%] h-[45%] rounded-full bg-[#06B6D4]/25 blur-2xl" />
+                <div className="absolute bottom-[10%] right-[8%] w-[50%] h-[40%] rounded-full bg-[#7C3AED]/30 blur-2xl" />
+                <motion.div
+                  className="absolute top-[25%] right-[18%] w-[30%] h-[30%] rounded-full bg-[#EC4899]/20 blur-xl"
+                  animate={{ opacity: [0.5, 1, 0.5], scale: [1, 1.2, 1] }}
+                  transition={{ duration: 3, repeat: Infinity }}
+                />
+
+                {/* Gloss sheen */}
+                <div className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.07] via-transparent to-transparent" />
+                {/* Inner glass rim */}
+                <div className="absolute inset-[12%] rounded-full border border-white/[0.06]" />
+                {/* Surface rim */}
+                <div className="absolute inset-0 rounded-full border border-white/[0.06]" />
+              </motion.div>
+
+              {/* Rotating outer gradient ring */}
+              <motion.div
+                className="absolute inset-[-5px] rounded-full"
                 style={{
                   background: "conic-gradient(from 0deg, transparent 0%, #7C3AED 30%, transparent 50%, #06B6D4 80%, transparent 100%)",
-                  opacity: 0.4,
-                  filter: "blur(2px)",
+                  filter: "blur(3px)",
+                  opacity: 0.5,
                 }}
+                animate={{ rotate: [0, 360] }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
               />
             </div>
           </motion.div>
