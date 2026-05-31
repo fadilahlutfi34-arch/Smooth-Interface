@@ -1,94 +1,90 @@
 import { motion } from "framer-motion";
 import { SiWhatsapp, SiTiktok, SiInstagram } from "react-icons/si";
 
+const socials = [
+  { icon: SiWhatsapp, href: "https://wa.me/6281234567890?text=Hi%20Arka%2C%20I'm%20interested%20in%20working%20with%20you!", label: "WhatsApp", color: "#25D366" },
+  { icon: SiTiktok,   href: "#", label: "TikTok",    color: "#ffffff" },
+  { icon: SiInstagram,href: "#", label: "Instagram",  color: "#E1306C" },
+];
+
 export default function Contact() {
-  const whatsappMsg = "Hi Arka, I'm interested in working with you!";
-  const whatsappUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(whatsappMsg)}`;
+  const waUrl = "https://wa.me/6281234567890?text=Hi%20Arka%2C%20I'm%20interested%20in%20working%20with%20you!";
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/20 rounded-full blur-[150px] pointer-events-none" />
-      
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="max-w-3xl mx-auto text-center">
-          
+    <>
+      <section id="contact" className="py-28 relative overflow-hidden">
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#7C3AED]/10 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="max-w-6xl mx-auto px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="text-center"
           >
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">
-              Let's Work Together ✦
+              Let's Connect
             </h2>
-            <p className="text-lg text-muted-foreground mb-12">
-              Open for freelance projects, collaboration, or just a friendly chat about design and code.
+            <p className="text-[#94A3B8] text-sm mb-14 max-w-sm mx-auto">
+              Open for freelance projects, collaboration, or just a friendly chat.
             </p>
-          </motion.div>
 
-          <div className="grid grid-cols-3 gap-4 md:gap-6 mb-12 max-w-lg mx-auto">
+            {/* Social icons */}
+            <div className="flex items-center justify-center gap-6 mb-12">
+              {socials.map((s, i) => (
+                <motion.a
+                  key={i}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.08 * i }}
+                  className="w-14 h-14 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center hover:-translate-y-1.5 hover:border-white/20 transition-all duration-300"
+                  style={{ "--glow-color": s.color } as React.CSSProperties}
+                  onMouseEnter={(e) => { e.currentTarget.style.boxShadow = `0 0 18px ${s.color}40`; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.boxShadow = "none"; }}
+                  data-testid={`link-social-${s.label.toLowerCase()}`}
+                >
+                  <s.icon size={22} style={{ color: s.color }} />
+                </motion.a>
+              ))}
+            </div>
+
+            {/* CTA Button */}
             <motion.a
-              href={whatsappUrl}
+              href={waUrl}
               target="_blank"
               rel="noreferrer"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="glass p-6 rounded-2xl flex flex-col items-center gap-3 hover:-translate-y-2 transition-transform duration-300 hover:shadow-[0_0_20px_rgba(37,211,102,0.3)] hover:border-[#25D366]"
-            >
-              <SiWhatsapp size={32} className="text-[#25D366]" />
-              <span className="text-sm font-medium text-slate-300 hidden md:block">WhatsApp</span>
-            </motion.a>
-            
-            <motion.a
-              href="#"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="glass p-6 rounded-2xl flex flex-col items-center gap-3 hover:-translate-y-2 transition-transform duration-300 hover:shadow-[0_0_20px_rgba(255,0,80,0.3)] hover:border-[#ff0050]"
-            >
-              <SiTiktok size={32} className="text-white" />
-              <span className="text-sm font-medium text-slate-300 hidden md:block">TikTok</span>
-            </motion.a>
-
-            <motion.a
-              href="#"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="glass p-6 rounded-2xl flex flex-col items-center gap-3 hover:-translate-y-2 transition-transform duration-300 hover:shadow-[0_0_20px_rgba(225,48,108,0.3)] hover:border-[#E1306C]"
+              className="inline-flex items-center gap-2.5 px-10 py-4 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] text-white font-semibold text-base hover:opacity-90 transition-opacity animate-pulse-glow"
+              data-testid="link-hire-me-whatsapp"
             >
-              <SiInstagram size={32} className="text-[#E1306C]" />
-              <span className="text-sm font-medium text-slate-300 hidden md:block">Instagram</span>
+              Hire Me via WhatsApp
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/>
+              </svg>
             </motion.a>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <a 
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center px-10 py-5 rounded-full bg-gradient-accent text-white font-bold text-xl hover:opacity-90 transition-opacity animate-pulse-glow"
-            >
-              ✦ Hire Me via WhatsApp
-            </a>
           </motion.div>
-
         </div>
-      </div>
+      </section>
 
-      <footer className="mt-24 border-t border-white/10 pt-8 pb-8 text-center text-sm text-muted-foreground">
-        <p>© 2025 Arka. Dibuat dengan ♥ & ☕</p>
+      {/* Footer */}
+      <footer className="border-t border-white/[0.06] py-6">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#475569]">
+          <span className="font-mono font-bold text-white/40 tracking-widest uppercase">Arka.dev</span>
+          <span>© 2025 Digital Craftsmanship. Built with Logic & Artistry.</span>
+          <div className="flex gap-5">
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+          </div>
+        </div>
       </footer>
-    </section>
+    </>
   );
 }
