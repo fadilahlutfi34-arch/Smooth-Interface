@@ -1,0 +1,225 @@
+🎨 Portfolio Website — Frontend Implementation Plan
+Dual-Skill: Frontend Development + Graphic Design
+Rancangan ini mencakup semua keputusan desain UI/UX, sistem navigasi, struktur halaman, dan arah visual untuk website portofolio satu halaman (SPA / One-Page Scroll).
+
+🎯 Konsep & Filosofi Desain
+Website ini harus membuktikan dua keahlian sekaligus hanya dari tampilannya. Artinya, desainnya sendiri adalah portofolio terbaik.
+
+Aspek	Keputusan
+Layout	Single-Page Application (SPA), scroll vertikal
+Tema	Dark Mode utama dengan aksen warna yang vibrant
+Gaya Visual	Modern Glassmorphism + Subtle Grain Texture
+Tipografi	Outfit (heading) + Inter (body) — dari Google Fonts
+Teknologi	HTML5 + CSS3 (Vanilla) + JavaScript (Vanilla)
+Animasi	Scroll-triggered animations (Intersection Observer API)
+Responsif	Mobile-first, breakpoint utama di 768px dan 1024px
+🎨 Design System (Token Visual)
+Palet Warna
+
+Background Primary  : #0A0A0F  (hitam biru gelap)
+Background Surface  : #12121A  (kartu & panel)
+Background Glass    : rgba(255,255,255,0.04)  (glassmorphism)
+Border Glass        : rgba(255,255,255,0.08)
+Accent Primary      : #7C3AED  (ungu vibrant — mewakili kreativitas desain)
+Accent Secondary    : #06B6D4  (cyan — mewakili teknologi/coding)
+Accent Gradient     : linear-gradient(135deg, #7C3AED → #06B6D4)
+Text Primary        : #F1F5F9
+Text Secondary      : #94A3B8
+Text Muted          : #475569
+Tipografi
+
+Font Heading  : 'Outfit', sans-serif  → weight 700, 800
+Font Body     : 'Inter', sans-serif   → weight 400, 500
+Font Mono     : 'JetBrains Mono'      → untuk elemen kode/tech
+Spacing & Radius
+
+Section padding   : 100px 0 (desktop) / 80px 0 (mobile)
+Card border-radius: 16px
+Button radius     : 50px (pill shape)
+Glassmorphism card: backdrop-filter: blur(12px)
+🗂️ Struktur File Proyek
+
+portfolio/
+├── index.html
+├── css/
+│   ├── style.css          ← main styles & design tokens
+│   ├── animations.css     ← semua keyframes & transisi
+│   └── responsive.css     ← media queries
+├── js/
+│   ├── main.js            ← init, scroll logic, navbar
+│   ├── filter.js          ← filter proyek (All/Frontend/Design)
+│   └── animations.js      ← Intersection Observer
+├── assets/
+│   ├── images/
+│   │   ├── profile.jpg
+│   │   └── projects/      ← thumbnail tiap proyek
+│   └── icons/             ← SVG icons (skills, sosmed)
+└── files/
+    └── CV_[Nama].pdf
+🧭 Navigasi & UX Flow
+Sticky Navigation Bar
+
+┌──────────────────────────────────────────────────────────────────┐
+│  [Logo / Nama]        Home  About  Skills  Projects  Contact   [Hire Me ✦] │
+└──────────────────────────────────────────────────────────────────┘
+Perilaku & Interaksi:
+
+Default state: Transparan penuh, melebur dengan Hero Section
+Scrolled state (>80px): Background glassmorphism aktif (backdrop-filter: blur(16px) + background: rgba(10,10,15,0.8)) dengan transisi smooth 0.3s ease
+Active Link Indicator: Dot kecil berwarna gradient di bawah link yang sedang aktif (di-highlight otomatis berdasarkan posisi scroll — Scrollspy)
+Tombol "Hire Me": Pill-shaped, gradient Accent Primary → Accent Secondary, efek glow saat hover, selalu visible
+Mobile: Hamburger menu (☰ → ✕ dengan animasi), menu full-screen overlay dengan animasi slide-in dari kanan
+📐 Rancangan Per Seksi (Section Blueprint)
+Seksi 1 — Hero Section
+Tujuan: Kesan pertama yang kuat dalam 3 detik.
+
+
+┌────────────────────────────────────────────────────────────┐
+│                                                            │
+│   ● Animated Tag: "Available for Hire ✦"                   │
+│                                                            │
+│   Hi, I'm [Nama] 👋                                        │
+│   Creative Frontend Developer                              │
+│   & Graphic Designer                                       │  ← Typing animation
+│                                                            │
+│   [Deskripsi singkat 1-2 kalimat]                         │
+│                                                            │
+│   [● Hire Me]    [View My Work →]                          │
+│                                                            │
+│   ─────── atau ───────                                     │
+│   [GitHub]  [Instagram]  [LinkedIn]  [TikTok]              │
+│                                                            │
+│                              ┌─────────────┐              │
+│                              │   Foto /    │              │
+│                              │  Avatar 3D  │  ← dengan    │
+│                              │             │    ring glow  │
+│                              └─────────────┘              │
+└────────────────────────────────────────────────────────────┘
+Detail Animasi:
+
+Teks "Frontend Developer & Graphic Designer" menggunakan typed.js effect (ketik-hapus-ketik bergantian)
+Foto profil dibungkus animasi floating (naik-turun perlahan) + ring gradient berputar
+Tag "Available for Hire" berkedip dengan dot hijau pulsing
+Elemen masuk dengan staggered fade-in-up (delay bertahap per elemen)
+Seksi 2 — About
+Tujuan: Membangun koneksi personal & kepercayaan.
+
+
+┌───────────────────────────────────────────────────────────┐
+│                                                           │
+│   ┌──────────────┐    About Me                            │
+│   │              │    ───────────────────────────────     │
+│   │  Foto / Ilus │    Paragraf personal story...          │
+│   │              │                                        │
+│   │   [Stats]    │    🎯 2+ years experience              │
+│   │  ● X Projects│    ✦ Frontend Dev & Graphic Design    │
+│   │  ● X Clients │                                        │
+│   └──────────────┘    [⬇ Download CV]                    │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
+Detail UI:
+
+Stats Card (mini-cards): Angka dengan animasi count-up saat masuk viewport
+Layout: Dua kolom di desktop, satu kolom di mobile
+Tombol Download CV: border dashed + ikon download, hover efek fill gradient
+Seksi 3 — Skills
+Tujuan: Membuktikan kapasitas teknis secara visual & terstruktur.
+
+
+┌───────────────────────────────────────────────────────────┐
+│                    Skills & Tools                         │
+│                                                           │
+│  ┌─────────────────────┐   ┌──────────────────────────┐  │
+│  │  </> Frontend Dev   │   │  🎨 Graphic Design        │  │
+│  │  ─────────────────  │   │  ───────────────────────  │  │
+│  │  [HTML5]  [CSS3]    │   │  [Figma]  [Photoshop]    │  │
+│  │  [JS]  [React]      │   │  [Illustrator] [CorelDraw]│  │
+│  │  [Tailwind][Git]    │   │  [Canva]  [After Effects] │  │
+│  └─────────────────────┘   └──────────────────────────┘  │
+└───────────────────────────────────────────────────────────┘
+Detail UI:
+
+Dua "pilar" dalam Glassmorphism Card, dibedakan dengan accent color (ungu = Dev, cyan = Design)
+Setiap skill ditampilkan sebagai pill/badge dengan ikon SVG resmi + nama
+Hover effect: badge mengambang, warna glow sesuai warna brand (misal: React → biru, Figma → ungu)
+Animasi masuk: stagger slide-up dari bawah per badge
+Seksi 4 — Projects (Showcase)
+Tujuan: Inti portofolio. Validasi visual atas semua klaim di atas.
+
+
+┌───────────────────────────────────────────────────────────┐
+│                      My Projects                          │
+│                                                           │
+│     [All ●]   [Frontend]   [Design]                       │  ← Filter Tabs
+│                                                           │
+│   ┌──────────┐  ┌──────────┐  ┌──────────┐               │
+│   │ Thumbnail│  │ Thumbnail│  │ Thumbnail│               │
+│   │          │  │          │  │          │               │
+│   │──────────│  │──────────│  │──────────│               │
+│   │ Judul    │  │ Judul    │  │ Judul    │               │
+│   │ Deskripsi│  │ Deskripsi│  │ Deskripsi│               │
+│   │ [Tag]    │  │ [Tag]    │  │ [Tag]    │               │
+│   │ [↗][GH]  │  │ [↗][GH]  │  │ [↗][IG]  │               │
+│   └──────────┘  └──────────┘  └──────────┘               │
+└───────────────────────────────────────────────────────────┘
+Detail Interaksi:
+
+Filter dengan animasi: Klik filter → kartu yang tidak sesuai fade-out + scale-down, kartu yang sesuai fade-in, layout reflow smooth (CSS grid + transition)
+Hover Card: Thumbnail zoom slight (scale 1.05), overlay muncul dengan tombol link (Live / GitHub / Behance)
+Project Tag: Badge kecil di sudut kartu ("Frontend", "Design", "UI/UX")
+Grid: 3 kolom desktop → 2 kolom tablet → 1 kolom mobile
+Seksi 5 — Contact & Hire Me
+Tujuan: Titik konversi. Semudah mungkin untuk dihubungi.
+
+
+┌───────────────────────────────────────────────────────────┐
+│                                                           │
+│          Let's Work Together ✦                            │
+│    Saya terbuka untuk project freelance & kolaborasi      │
+│                                                           │
+│   ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
+│   │  💬 WhatsApp │  │  🎵 TikTok   │  │  📸 Instagram│   │
+│   │   Chat Saya  │  │   Follow Me  │  │  Lihat Karya │   │
+│   └──────────────┘  └──────────────┘  └──────────────┘   │
+│                                                           │
+│           ┌─────────────────────────────┐                 │
+│           │   ✦  Hire Me via WhatsApp   │                 │
+│           └─────────────────────────────┘                 │
+│                                                           │
+│        © 2025 [Nama]. Dibuat dengan ♥ & ☕               │
+└───────────────────────────────────────────────────────────┘
+Detail UI:
+
+Tiga Social Cards dalam layout row: ikon besar + label + sub-label
+Hover effect: kartu naik (translateY) + glow sesuai brand color (WhatsApp → hijau, TikTok → merah/hitam, IG → gradient)
+Tombol "Hire Me": Ukuran besar, gradient penuh, efek glow beranimasi (box-shadow pulsing), link ke WhatsApp API dengan pre-filled message
+Footer minimalis di bawahnya
+⚡ Interaksi & Animasi Global
+Animasi	Teknik	Trigger
+Fade-in-up per elemen	CSS @keyframes + opacity, translateY	Intersection Observer
+Stagger effect	CSS animation-delay bertahap	Intersection Observer
+Typing text effect	Vanilla JS loop	Onload
+Floating foto	CSS @keyframes infinite	Always on
+Navbar glass effect	JS scroll event listener	window.scrollY > 80
+Scrollspy active link	JS Intersection Observer	Section visibility
+Count-up numbers	Vanilla JS	Intersection Observer
+Project filter	JS classList + CSS transition	Click
+Smooth scroll	CSS scroll-behavior: smooth	Anchor click
+Mobile menu open/close	JS classList toggle	Hamburger click
+📱 Responsive Strategy (Mobile-First)
+Breakpoint	Perubahan Layout
+< 480px (mobile S)	Semua single column, font lebih kecil
+480px – 768px (mobile L)	Hero 2 kolom terbatas, skills 1 kolom
+768px – 1024px (tablet)	Project grid 2 kolom, nav bar tetap
+> 1024px (desktop)	Layout penuh, 3 kolom projects
+Mobile-spesifik:
+
+Hamburger menu dengan full-screen overlay + animasi slide-in
+Tombol CTA tetap besar dan mudah di-tap (min 48x48px)
+Spacing seksi dikurangi agar konten tidak terasa terlalu jauh
+🔗 Integrasi Sosial Media
+Platform	Jenis Link	Posisi
+WhatsApp	https://wa.me/62XXXXXXXXXX?text=...	Hero CTA, Contact section, Navbar
+Instagram	https://instagram.com/username	Hero socials, Contact section
+TikTok	https://tiktok.com/@username	Hero socials, Contact section
+GitHub	https://github.com/username	Hero socials, Project cards
