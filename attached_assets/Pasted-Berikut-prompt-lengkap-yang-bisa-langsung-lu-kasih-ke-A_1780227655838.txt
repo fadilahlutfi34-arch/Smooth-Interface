@@ -1,0 +1,420 @@
+Berikut prompt lengkap yang bisa langsung lu kasih ke AI Website Builder (Lovable, Bolt, v0, Readdy, Figma AI, Claude Artifacts, dll):
+
+
+---
+
+🎨 WEBSITE PORTFOLIO PROMPT
+
+Create a premium cinematic portfolio website for a frontend developer and graphic designer named Falah.
+
+Theme
+
+Dark Royal Kingdom × Modern Portfolio
+
+The design should feel like a mysterious digital kingdom.
+
+Not fantasy-game style, but luxury, elegant, premium, cinematic, and professional.
+
+Inspired by:
+
+Black obsidian
+
+Ancient royal cards
+
+Gold metallic details
+
+Dark chains
+
+Floating shadow hands
+
+Luxury gothic typography
+
+Premium fashion campaign websites
+
+
+The atmosphere must feel exclusive and expensive.
+
+
+---
+
+Color Palette
+
+Primary Background
+
+Deep Obsidian Black
+
+#050505
+
+Secondary Background
+
+Dark Charcoal
+
+#0D0D0D
+
+Gold Accent
+
+#D4AF37
+
+Luxury Gold Glow
+
+#F3D27A
+
+Text
+
+#F5F5F5
+
+Subtext
+
+#A8A8A8
+
+Hover Effect
+
+Gold glow with subtle particles.
+
+
+---
+
+HERO SECTION
+
+Layout:
+
+Left Side
+
+Text Content
+
+HELLO, I'M
+
+FALAH
+
+Frontend Developer & Graphic Designer
+
+Crafting modern digital experiences through design, creativity, and development.
+
+Quote:
+
+"Not Chasing The Crown. Building It."
+
+Buttons:
+
+Hire Me
+
+View Projects
+
+
+Social Icons:
+
+Instagram
+
+TikTok
+
+YouTube
+
+GitHub
+
+
+
+---
+
+Right Side
+
+A medium-sized royal playing card floating vertically.
+
+Inside the card stands Falah wearing a black suit.
+
+Important:
+
+The character must look like he exists inside the card.
+
+Not sitting.
+
+Standing confidently.
+
+The card should not be huge.
+
+Only around 40% width of the hero section.
+
+Around the card:
+
+Dark chains
+
+Floating shadow hands
+
+Gold particles
+
+Cinematic lighting
+
+
+
+---
+
+CARD INTERACTION
+
+When cursor hovers the card:
+
+The card rotates in 3D.
+
+Then flips to reveal the back side of the card.
+
+Back side contains:
+
+F Logo
+
+Royal Crown
+
+Gold Ornament
+
+Animated Particle Glow
+
+
+Smooth animation.
+
+Duration:
+
+0.8s
+
+Ease-in-out.
+
+
+---
+
+BACKGROUND INTERACTION
+
+When cursor moves:
+
+Chains slightly react.
+
+Shadow hands slowly move.
+
+Parallax effect.
+
+Gold particles float.
+
+
+---
+
+ABOUT SECTION
+
+Theme:
+
+The Story Behind The Kingdom
+
+Background becomes slightly brighter.
+
+Text on left.
+
+Visual on right.
+
+Content:
+
+About Me
+
+My name is Falah.
+
+I specialize in graphic design and frontend development.
+
+I enjoy creating immersive digital experiences that combine visual storytelling with modern technology.
+
+I focus on creating websites that are not only functional but also memorable.
+
+Animation:
+
+Fade up on scroll.
+
+
+---
+
+SKILLS SECTION
+
+Title:
+
+My Arsenal
+
+Display skills as royal cards.
+
+Each card has:
+
+HTML
+
+CSS
+
+JavaScript
+
+React
+
+UI Design
+
+Photoshop
+
+Illustrator
+
+Figma
+
+Motion Design
+
+
+Hover:
+
+Gold glow.
+
+Card lifts upward.
+
+
+---
+
+PROJECTS SECTION
+
+Title:
+
+The Kingdom Collection
+
+Display projects as premium cards.
+
+Each project card:
+
+Image preview
+
+Project title
+
+Description
+
+View Project button
+
+
+Hover effect:
+
+Card slightly tilts.
+
+Gold border appears.
+
+Background darkens.
+
+
+---
+
+CONTACT SECTION
+
+Title:
+
+Let's Build Something Legendary
+
+Short text:
+
+Have a project in mind? Let's turn your ideas into reality.
+
+Buttons:
+
+Hire Me
+
+Send Message
+
+
+---
+
+NAVIGATION
+
+Top Navigation
+
+Logo:
+
+FALAH
+
+Menu:
+
+Home
+
+About
+
+Skills
+
+Projects
+
+Contact
+
+
+Right Side:
+
+Hire Me Button
+
+Sticky navbar.
+
+Smooth scrolling.
+
+
+---
+
+SOCIAL LINKS
+
+Instagram:
+
+https://www.instagram.com/byflxsign
+
+TikTok:
+
+https://www.tiktok.com/@falah.designer
+
+YouTube:
+
+https://youtube.com/@rflvisual
+
+GitHub:
+
+placeholder for future GitHub profile
+
+Open in new tab.
+
+
+---
+
+HIRE ME BUTTON
+
+When clicked:
+
+Open WhatsApp chat.
+
+WhatsApp Number:
+
++62895626712490
+
+Message:
+
+Hello Falah, I found your portfolio and would like to discuss a project.
+
+
+---
+
+ANIMATIONS
+
+Use:
+
+Framer Motion
+
+GSAP
+
+Lenis Smooth Scroll
+
+
+Effects:
+
+Parallax
+
+Particle Glow
+
+Card Flip
+
+Fade Up
+
+Magnetic Buttons
+
+Smooth Scrolling
+
+
+
+---
+
+STYLE GOAL
+
+The final result should feel like:
+
+"An elite frontend developer ruling his digital kingdom."
+
+Luxury. Premium. Dark. Cinematic. Interactive. Modern.
