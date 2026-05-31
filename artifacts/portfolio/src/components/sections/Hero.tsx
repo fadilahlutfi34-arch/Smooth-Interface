@@ -1,5 +1,43 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SiGithub, SiInstagram } from "react-icons/si";
+
+const roles = ["Graphic Designer", "Frontend Developer", "UI/UX Designer"];
+
+function useTyping() {
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const [blink, setBlink] = useState(true);
+
+  useEffect(() => {
+    const role = roles[roleIdx];
+    const speed = deleting ? 40 : 80;
+    const timer = setTimeout(() => {
+      if (!deleting && displayed === role) {
+        setTimeout(() => setDeleting(true), 1800);
+        return;
+      }
+      if (deleting && displayed === "") {
+        setDeleting(false);
+        setRoleIdx((i) => (i + 1) % roles.length);
+        return;
+      }
+      setDisplayed(deleting
+        ? role.slice(0, displayed.length - 1)
+        : role.slice(0, displayed.length + 1)
+      );
+    }, speed);
+    return () => clearTimeout(timer);
+  }, [displayed, deleting, roleIdx]);
+
+  useEffect(() => {
+    const id = setInterval(() => setBlink(b => !b), 530);
+    return () => clearInterval(id);
+  }, []);
+
+  return { displayed, blink };
+}
 
 const container = {
   hidden: {},
@@ -15,6 +53,8 @@ const fadeUp = {
 };
 
 export default function Hero() {
+  const { displayed, blink } = useTyping();
+
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 w-full pt-24 pb-16 relative z-10">
@@ -68,9 +108,16 @@ export default function Hero() {
               </motion.h1>
             </div>
 
-            {/* Subtitle */}
+            {/* Subtitle with typing role */}
             <motion.p variants={fadeUp} className="text-sm text-[#94A3B8] font-sans leading-relaxed max-w-md">
-              <span className="text-white font-medium">Graphic Designer</span> | crafting high-end digital experiences.
+              <span className="text-white font-medium font-mono">
+                {displayed}
+                <span
+                  className="inline-block w-[2px] h-[1em] align-middle ml-[1px] rounded-sm bg-[#06B6D4]"
+                  style={{ opacity: blink ? 1 : 0, transition: "opacity 0.1s" }}
+                />
+              </span>
+              {" "}| crafting high-end digital experiences.
               I turn complex problems into elegant, performant, and visually striking interfaces.
             </motion.p>
 
