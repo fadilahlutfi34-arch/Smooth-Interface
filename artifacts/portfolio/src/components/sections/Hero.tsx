@@ -1,247 +1,469 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { SiGithub, SiInstagram } from "react-icons/si";
+import { useState, useEffect, useRef } from "react";
+import { motion, useMotionValue, useTransform } from "framer-motion";
+import { SiGithub, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 
-const roles = ["Graphic Designer", "Frontend Developer", "UI/UX Designer"];
+const WHATSAPP = "https://wa.me/62895626712490?text=Hello%20Falah%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.";
 
-function useTyping() {
-  const [roleIdx, setRoleIdx] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [deleting, setDeleting] = useState(false);
-  const [blink, setBlink] = useState(true);
+const socials = [
+  { icon: SiInstagram, href: "https://www.instagram.com/byflxsign",       label: "Instagram" },
+  { icon: SiTiktok,    href: "https://www.tiktok.com/@falah.designer",     label: "TikTok" },
+  { icon: SiYoutube,   href: "https://youtube.com/@rflvisual",             label: "YouTube" },
+  { icon: SiGithub,    href: "#",                                          label: "GitHub" },
+];
 
-  useEffect(() => {
-    const role = roles[roleIdx];
-    const speed = deleting ? 40 : 80;
-    const timer = setTimeout(() => {
-      if (!deleting && displayed === role) {
-        setTimeout(() => setDeleting(true), 1800);
-        return;
-      }
-      if (deleting && displayed === "") {
-        setDeleting(false);
-        setRoleIdx((i) => (i + 1) % roles.length);
-        return;
-      }
-      setDisplayed(deleting
-        ? role.slice(0, displayed.length - 1)
-        : role.slice(0, displayed.length + 1)
-      );
-    }, speed);
-    return () => clearTimeout(timer);
-  }, [displayed, deleting, roleIdx]);
-
-  useEffect(() => {
-    const id = setInterval(() => setBlink(b => !b), 530);
-    return () => clearInterval(id);
-  }, []);
-
-  return { displayed, blink };
+/* Chain SVG decorator */
+function ChainSVG({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 60 400"
+      className={className}
+      style={{ fill: "none", stroke: "#1a2040", strokeWidth: 3 }}
+    >
+      {Array.from({ length: 10 }, (_, i) => (
+        <g key={i} transform={`translate(0, ${i * 40})`}>
+          <ellipse cx="30" cy="10" rx="14" ry="8" />
+          <ellipse cx="30" cy="30" rx="8" ry="14" />
+        </g>
+      ))}
+    </svg>
+  );
 }
 
-const container = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.13, delayChildren: 0.2 } },
-};
-const wordReveal = {
-  hidden: { opacity: 0, y: 40, clipPath: "inset(0 0 100% 0)" },
-  visible: { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)", transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-};
+/* Shadow hand SVG */
+function HandSVG({ className, flip }: { className?: string; flip?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 120 220"
+      className={className}
+      style={{
+        fill: "rgba(15,18,40,0.7)",
+        transform: flip ? "scaleX(-1)" : undefined,
+        filter: "drop-shadow(0 0 15px rgba(10,12,30,0.8))",
+      }}
+    >
+      <path d="M60 220 C60 220 10 180 8 140 C6 100 15 70 18 50 C20 35 25 20 30 15 C33 10 38 12 40 18 C42 24 41 40 41 40 C41 40 43 15 47 10 C50 6 55 8 56 15 C58 22 57 42 57 42 C57 42 59 18 63 14 C66 10 71 13 72 20 C74 27 72 45 72 45 C72 45 75 25 79 22 C82 19 87 22 87 30 C87 45 83 65 82 80 C80 100 90 120 88 140 C85 165 60 220 60 220Z" />
+    </svg>
+  );
+}
+
+/* Royal playing card */
+function RoyalCard() {
+  return (
+    <div className="card-scene w-[260px] h-[390px] md:w-[300px] md:h-[450px]">
+      <div className="card-inner">
+
+        {/* FRONT */}
+        <div
+          className="card-face rounded-2xl overflow-hidden animate-gold-pulse"
+          style={{
+            background: "linear-gradient(160deg, #0a0806 0%, #100e0a 40%, #080604 100%)",
+            border: "1.5px solid rgba(212,175,55,0.5)",
+            boxShadow: "0 0 30px rgba(212,175,55,0.12), inset 0 0 30px rgba(0,0,0,0.5)",
+          }}
+        >
+          {/* Outer gold frame */}
+          <div
+            className="absolute inset-[6px] rounded-xl pointer-events-none"
+            style={{ border: "1px solid rgba(212,175,55,0.2)" }}
+          />
+
+          {/* Corner TL */}
+          <div className="absolute top-3 left-3.5 flex flex-col items-center leading-none">
+            <span className="text-lg font-bold" style={{ fontFamily: "'Cinzel', serif", color: "#D4AF37", lineHeight:1 }}>K</span>
+            <span className="text-xs" style={{ color: "#D4AF37" }}>♠</span>
+          </div>
+          {/* Corner BR (rotated) */}
+          <div className="absolute bottom-3 right-3.5 flex flex-col items-center leading-none rotate-180">
+            <span className="text-lg font-bold" style={{ fontFamily: "'Cinzel', serif", color: "#D4AF37", lineHeight:1 }}>K</span>
+            <span className="text-xs" style={{ color: "#D4AF37" }}>♠</span>
+          </div>
+
+          {/* Character image fills card */}
+          <img
+            src="/falah-card.jpg"
+            alt="Falah"
+            className="absolute inset-0 w-full h-full object-cover object-top"
+            style={{ opacity: 0.9, mixBlendMode: "luminosity" }}
+          />
+
+          {/* Gold overlay vignette */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: "linear-gradient(to bottom, rgba(212,175,55,0.08) 0%, transparent 30%, transparent 60%, rgba(5,5,5,0.6) 100%)",
+            }}
+          />
+
+          {/* Bottom ornament */}
+          <div className="absolute bottom-6 left-0 right-0 flex justify-center">
+            <svg width="60" height="12" viewBox="0 0 60 12">
+              <path d="M0 6 Q15 0 30 6 Q45 12 60 6" fill="none" stroke="#D4AF37" strokeWidth="0.8" opacity="0.6"/>
+              <circle cx="30" cy="6" r="2" fill="#D4AF37" opacity="0.8"/>
+              <circle cx="10" cy="5" r="1.2" fill="#D4AF37" opacity="0.5"/>
+              <circle cx="50" cy="7" r="1.2" fill="#D4AF37" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+
+        {/* BACK */}
+        <div
+          className="card-face card-back rounded-2xl flex flex-col items-center justify-center gap-6"
+          style={{
+            background: "linear-gradient(160deg, #0a0806 0%, #100e0a 50%, #080604 100%)",
+            border: "1.5px solid rgba(212,175,55,0.5)",
+          }}
+        >
+          <div className="absolute inset-[6px] rounded-xl" style={{ border: "1px solid rgba(212,175,55,0.15)" }} />
+          <div className="absolute inset-[14px] rounded-lg" style={{ border: "1px solid rgba(212,175,55,0.08)" }} />
+
+          {/* Crown SVG */}
+          <motion.div
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <svg width="56" height="40" viewBox="0 0 56 40" fill="#D4AF37">
+              <path d="M4 36 L4 28 L14 12 L22 22 L28 4 L34 22 L42 12 L52 28 L52 36 Z" opacity="0.9"/>
+              <rect x="4" y="34" width="48" height="4" rx="2"/>
+              <circle cx="4" cy="28" r="3"/>
+              <circle cx="28" cy="4" r="3"/>
+              <circle cx="52" cy="28" r="3"/>
+            </svg>
+          </motion.div>
+
+          {/* F Logo */}
+          <div
+            className="text-7xl font-black leading-none"
+            style={{
+              fontFamily: "'Cinzel Decorative', serif",
+              background: "linear-gradient(135deg, #8B6914 0%, #D4AF37 40%, #F3D27A 60%, #D4AF37 80%, #8B6914 100%)",
+              backgroundClip: "text",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}
+          >
+            F
+          </div>
+
+          {/* Gold ornament */}
+          <svg width="100" height="24" viewBox="0 0 100 24">
+            <path d="M0 12 L35 12" stroke="#D4AF37" strokeWidth="0.8" opacity="0.5"/>
+            <path d="M65 12 L100 12" stroke="#D4AF37" strokeWidth="0.8" opacity="0.5"/>
+            <circle cx="50" cy="12" r="4" fill="none" stroke="#D4AF37" strokeWidth="0.8" opacity="0.7"/>
+            <circle cx="38" cy="12" r="2" fill="#D4AF37" opacity="0.4"/>
+            <circle cx="62" cy="12" r="2" fill="#D4AF37" opacity="0.4"/>
+          </svg>
+
+          {/* Particle glow dots */}
+          {Array.from({ length: 12 }, (_, i) => (
+            <motion.div
+              key={i}
+              className="absolute rounded-full"
+              style={{
+                width: Math.random() * 3 + 1,
+                height: Math.random() * 3 + 1,
+                left: `${10 + Math.random() * 80}%`,
+                top: `${10 + Math.random() * 80}%`,
+                background: "#D4AF37",
+              }}
+              animate={{ opacity: [0, 0.8, 0], scale: [0.5, 1.2, 0.5] }}
+              transition={{ duration: 2 + Math.random() * 2, repeat: Infinity, delay: i * 0.3 }}
+            />
+          ))}
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  hidden: { opacity: 0, y: 30 },
+  visible: (i: number) => ({
+    opacity: 1, y: 0,
+    transition: { duration: 0.7, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] },
+  }),
 };
 
 export default function Hero() {
-  const { displayed, blink } = useTyping();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+
+  const chainX1 = useTransform(mouseX, [0, 1], [-8, 8]);
+  const chainY1 = useTransform(mouseY, [0, 1], [-5, 5]);
+  const handX  = useTransform(mouseX, [0, 1], [-10, 10]);
+  const handY  = useTransform(mouseY, [0, 1], [-8, 8]);
+
+  useEffect(() => {
+    const move = (e: MouseEvent) => {
+      const w = window.innerWidth, h = window.innerHeight;
+      mouseX.set(e.clientX / w);
+      mouseY.set(e.clientY / h);
+    };
+    window.addEventListener("mousemove", move);
+    return () => window.removeEventListener("mousemove", move);
+  }, [mouseX, mouseY]);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6 w-full pt-24 pb-16 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-6 items-center">
 
-          {/* Left — Text */}
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="visible"
-            className="flex flex-col gap-6"
-          >
-            {/* Badge */}
-            <motion.div variants={fadeUp}>
-              <motion.span
-                className="inline-flex items-center gap-2 text-xs font-mono text-[#94A3B8] border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.03]"
-                animate={{ boxShadow: ["0 0 0px rgba(6,182,212,0)", "0 0 12px rgba(6,182,212,0.2)", "0 0 0px rgba(6,182,212,0)"] }}
-                transition={{ duration: 2.5, repeat: Infinity }}
+      {/* Subtle vignette from center-right */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse 60% 70% at 70% 50%, rgba(212,175,55,0.05) 0%, transparent 70%)",
+        }}
+      />
+
+      <div ref={containerRef} className="max-w-7xl mx-auto px-6 w-full pt-28 pb-16 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+
+          {/* LEFT — Text */}
+          <div className="flex flex-col gap-7">
+
+            <motion.p
+              custom={0} variants={fadeUp} initial="hidden" animate="visible"
+              className="text-xs tracking-[0.25em] uppercase"
+              style={{ fontFamily: "'Cinzel', serif", color: "#A8A8A8" }}
+            >
+              Hello, I'm
+            </motion.p>
+
+            {/* FALAH — huge gold */}
+            <motion.div
+              custom={1} variants={fadeUp} initial="hidden" animate="visible"
+              className="relative"
+            >
+              <h1
+                className="text-[clamp(72px,14vw,140px)] font-black leading-none tracking-wide select-none"
+                style={{
+                  fontFamily: "'Cinzel', serif",
+                  background: "linear-gradient(135deg, #6B4F0A 0%, #D4AF37 25%, #F3D27A 50%, #D4AF37 75%, #6B4F0A 100%)",
+                  backgroundSize: "200% auto",
+                  backgroundClip: "text",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  animation: "gold-shimmer 4s linear infinite",
+                  textShadow: "none",
+                }}
               >
-                <motion.span
-                  className="w-1.5 h-1.5 rounded-full bg-emerald-400"
-                  animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                />
-                Available for Hire ✦
-              </motion.span>
+                FALAH
+              </h1>
             </motion.div>
 
-            {/* Headline — word-by-word reveal */}
-            <div className="overflow-hidden">
-              <motion.h1
-                className="text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-[1.05] tracking-tight"
-                variants={container}
-                initial="hidden"
-                animate="visible"
+            {/* Subtitle */}
+            <motion.div custom={2} variants={fadeUp} initial="hidden" animate="visible">
+              <p
+                className="text-xs tracking-[0.2em] uppercase mb-2"
+                style={{ fontFamily: "'Cinzel', serif", color: "#A8A8A8" }}
               >
-                {["Bridging", "the gap", "between"].map((word, i) => (
-                  <motion.span key={i} variants={wordReveal} className="block">{word}</motion.span>
-                ))}
-                <motion.span
-                  variants={wordReveal}
-                  className="block text-transparent bg-clip-text"
-                  style={{ backgroundImage: "linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%)" }}
-                  animate={{
-                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-                  }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-                >
-                  Logic & Artistry.
-                </motion.span>
-              </motion.h1>
-            </div>
+                Frontend Developer &amp; Graphic Designer
+              </p>
+              <div className="h-px w-24" style={{ background: "linear-gradient(90deg, #D4AF37, transparent)" }} />
+            </motion.div>
 
-            {/* Subtitle with typing role */}
-            <motion.p variants={fadeUp} className="text-sm text-[#94A3B8] font-sans leading-relaxed max-w-md">
-              <span className="text-white font-medium font-mono">
-                {displayed}
-                <span
-                  className="inline-block w-[2px] h-[1em] align-middle ml-[1px] rounded-sm bg-[#06B6D4]"
-                  style={{ opacity: blink ? 1 : 0, transition: "opacity 0.1s" }}
-                />
-              </span>
-              {" "}| crafting high-end digital experiences.
-              I turn complex problems into elegant, performant, and visually striking interfaces.
+            {/* Description */}
+            <motion.p
+              custom={3} variants={fadeUp} initial="hidden" animate="visible"
+              className="text-sm leading-relaxed max-w-sm"
+              style={{ color: "#A8A8A8" }}
+            >
+              Crafting immersive digital experiences through modern web design,
+              creative interfaces, and clean development.
+            </motion.p>
+
+            {/* Quote */}
+            <motion.p
+              custom={4} variants={fadeUp} initial="hidden" animate="visible"
+              className="text-xs tracking-[0.12em] uppercase flex items-center gap-2"
+              style={{ fontFamily: "'Cinzel', serif", color: "#D4AF37" }}
+            >
+              <svg width="12" height="10" viewBox="0 0 24 20" fill="#D4AF37">
+                <path d="M12 2L14.5 9H22L16 13.5L18.5 20.5L12 16L5.5 20.5L8 13.5L2 9H9.5L12 2Z"/>
+              </svg>
+              Not Chasing The Crown. Building It.
+              <svg width="12" height="10" viewBox="0 0 24 20" fill="#D4AF37">
+                <path d="M12 2L14.5 9H22L16 13.5L18.5 20.5L12 16L5.5 20.5L8 13.5L2 9H9.5L12 2Z"/>
+              </svg>
             </motion.p>
 
             {/* CTA Buttons */}
-            <motion.div variants={fadeUp} className="flex items-center gap-3 pt-2">
+            <motion.div
+              custom={5} variants={fadeUp} initial="hidden" animate="visible"
+              className="flex items-center gap-4"
+            >
+              <motion.a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noreferrer"
+                whileHover={{ scale: 1.04, boxShadow: "0 0 30px rgba(212,175,55,0.4)" }}
+                whileTap={{ scale: 0.97 }}
+                className="flex items-center gap-2 px-6 py-3 text-xs tracking-[0.15em] uppercase font-semibold transition-all"
+                style={{
+                  fontFamily: "'Cinzel', serif",
+                  background: "linear-gradient(135deg, #8B6914, #D4AF37, #F3D27A, #D4AF37)",
+                  color: "#000",
+                }}
+              >
+                Hire Me
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/>
+                </svg>
+              </motion.a>
+
               <motion.a
                 href="#projects"
-                whileHover={{ scale: 1.04, boxShadow: "0 0 20px rgba(124,58,237,0.5)" }}
+                whileHover={{ scale: 1.04, borderColor: "rgba(212,175,55,0.6)" }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] text-white px-6 py-2.5 text-sm font-semibold"
-                data-testid="link-view-work"
+                className="flex items-center gap-2 px-6 py-3 text-xs tracking-[0.15em] uppercase transition-all"
+                style={{
+                  fontFamily: "'Cinzel', serif",
+                  color: "#D4AF37",
+                  border: "1px solid rgba(212,175,55,0.35)",
+                }}
               >
-                View Work
-              </motion.a>
-              <motion.a
-                href="#contact"
-                whileHover={{ scale: 1.04, borderColor: "rgba(255,255,255,0.3)", backgroundColor: "rgba(255,255,255,0.06)" }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center rounded-full border border-white/15 text-white px-6 py-2.5 text-sm font-semibold transition-colors"
-                data-testid="link-contact-me"
-              >
-                Contact Me
+                View Projects
               </motion.a>
             </motion.div>
 
-            {/* Social links */}
-            <motion.div variants={fadeUp} className="flex items-center gap-4 pt-2">
-              {[
-                { icon: SiGithub, href: "#", testId: "link-github" },
-                { icon: SiInstagram, href: "#", testId: "link-instagram" },
-              ].map(({ icon: Icon, href, testId }, i) => (
+            {/* Social Icons */}
+            <motion.div
+              custom={6} variants={fadeUp} initial="hidden" animate="visible"
+              className="flex items-center gap-5"
+            >
+              {socials.map(({ icon: Icon, href, label }, i) => (
                 <motion.a
                   key={i}
                   href={href}
-                  data-testid={testId}
-                  whileHover={{ scale: 1.2, color: "#ffffff", y: -2 }}
-                  className="text-[#475569] transition-colors"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  whileHover={{ scale: 1.25, color: "#D4AF37", y: -3 }}
+                  className="transition-colors"
+                  style={{ color: "#4a4a4a" }}
                 >
                   <Icon size={20} />
                 </motion.a>
               ))}
             </motion.div>
-          </motion.div>
 
-          {/* Right — 3D Orb */}
+          </div>
+
+          {/* RIGHT — Card + Decorations */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.7, rotate: -10 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 1.1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="flex justify-center lg:justify-end relative z-10"
+            initial={{ opacity: 0, x: 60 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="flex justify-center lg:justify-end relative"
+            style={{ minHeight: 500 }}
           >
-            <div className="relative w-72 h-72 md:w-[380px] md:h-[380px]">
-              {/* Outer animated halo rings */}
-              {[1.25, 1.15, 1.07].map((scale, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute inset-0 rounded-full border border-white/[0.04]"
-                  style={{ transform: `scale(${scale})` }}
-                  animate={{ opacity: [0.3, 0.6, 0.3], scale: [scale, scale + 0.03, scale] }}
-                  transition={{ duration: 3 + i, repeat: Infinity, delay: i * 0.7, ease: "easeInOut" }}
-                />
-              ))}
 
-              {/* Outer pulse glow */}
-              <motion.div
-                className="absolute inset-[-15%] rounded-full"
-                style={{ background: "radial-gradient(circle, rgba(6,182,212,0.12) 0%, rgba(124,58,237,0.08) 50%, transparent 70%)" }}
-                animate={{ scale: [1, 1.08, 1], opacity: [0.6, 1, 0.6] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              />
+            {/* Chain - top left */}
+            <motion.div
+              className="absolute pointer-events-none animate-chain"
+              style={{
+                left: "-5%", top: "2%", width: 50, height: 300,
+                x: chainX1, y: chainY1,
+                opacity: 0.6,
+              }}
+            >
+              <ChainSVG />
+            </motion.div>
 
-              {/* Orb body — floats */}
-              <motion.div
-                className="absolute inset-0 rounded-full overflow-hidden"
-                animate={{ y: [0, -18, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              >
-                {/* Base dark sphere */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#1a1a2e] via-[#0d0d1a] to-[#0A0A0F]" />
+            {/* Chain - top right */}
+            <motion.div
+              className="absolute pointer-events-none animate-chain-rev"
+              style={{
+                right: "2%", top: "0%", width: 50, height: 280,
+                opacity: 0.5,
+              }}
+            >
+              <ChainSVG />
+            </motion.div>
 
-                {/* Rotating cyan sweep */}
-                <motion.div
-                  className="absolute inset-0 rounded-full"
-                  style={{ background: "conic-gradient(from 0deg, transparent 0%, rgba(6,182,212,0.3) 25%, transparent 50%)" }}
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                />
-                {/* Rotating purple sweep (counter) */}
-                <motion.div
-                  className="absolute inset-0 rounded-full"
-                  style={{ background: "conic-gradient(from 180deg, transparent 0%, rgba(124,58,237,0.25) 25%, transparent 50%)" }}
-                  animate={{ rotate: [0, -360] }}
-                  transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-                />
+            {/* Chain - bottom */}
+            <motion.div
+              className="absolute pointer-events-none animate-chain"
+              style={{
+                left: "15%", bottom: "-5%", width: 50, height: 200,
+                opacity: 0.4,
+              }}
+            >
+              <ChainSVG />
+            </motion.div>
 
-                {/* Highlight blobs */}
-                <div className="absolute top-[8%] left-[12%] w-[55%] h-[45%] rounded-full bg-[#06B6D4]/25 blur-2xl" />
-                <div className="absolute bottom-[10%] right-[8%] w-[50%] h-[40%] rounded-full bg-[#7C3AED]/30 blur-2xl" />
-                <motion.div
-                  className="absolute top-[25%] right-[18%] w-[30%] h-[30%] rounded-full bg-[#EC4899]/20 blur-xl"
-                  animate={{ opacity: [0.5, 1, 0.5], scale: [1, 1.2, 1] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                />
+            {/* Shadow hand - left */}
+            <motion.div
+              className="absolute pointer-events-none animate-hand"
+              style={{
+                left: "-8%", top: "25%", width: 90,
+                x: handX, y: handY,
+              }}
+            >
+              <HandSVG />
+            </motion.div>
 
-                {/* Gloss sheen */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.07] via-transparent to-transparent" />
-                {/* Inner glass rim */}
-                <div className="absolute inset-[12%] rounded-full border border-white/[0.06]" />
-                {/* Surface rim */}
-                <div className="absolute inset-0 rounded-full border border-white/[0.06]" />
-              </motion.div>
+            {/* Shadow hand - right */}
+            <motion.div
+              className="absolute pointer-events-none animate-hand-rev"
+              style={{ right: "-4%", top: "20%", width: 80 }}
+            >
+              <HandSVG flip />
+            </motion.div>
 
-              {/* Rotating outer gradient ring */}
-              <motion.div
-                className="absolute inset-[-5px] rounded-full"
-                style={{
-                  background: "conic-gradient(from 0deg, transparent 0%, #7C3AED 30%, transparent 50%, #06B6D4 80%, transparent 100%)",
-                  filter: "blur(3px)",
-                  opacity: 0.5,
-                }}
-                animate={{ rotate: [0, 360] }}
-                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-              />
+            {/* Shadow hand - bottom left */}
+            <motion.div
+              className="absolute pointer-events-none animate-hand"
+              style={{ left: "5%", bottom: "0%", width: 70, opacity: 0.5 }}
+            >
+              <HandSVG />
+            </motion.div>
+
+            {/* Gold ambient glow behind card */}
+            <div
+              className="absolute"
+              style={{
+                width: 320, height: 480,
+                top: "50%", left: "50%",
+                transform: "translate(-50%, -50%)",
+                background: "radial-gradient(ellipse, rgba(212,175,55,0.1) 0%, transparent 70%)",
+                filter: "blur(30px)",
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Floating card */}
+            <div className="animate-float relative z-10">
+              <RoyalCard />
             </div>
+
+            {/* Gold particles around card */}
+            {Array.from({ length: 6 }, (_, i) => (
+              <motion.div
+                key={i}
+                className="absolute rounded-full pointer-events-none"
+                style={{
+                  width: Math.random() * 4 + 2,
+                  height: Math.random() * 4 + 2,
+                  left: `${20 + Math.random() * 60}%`,
+                  top: `${10 + Math.random() * 80}%`,
+                  background: "#D4AF37",
+                  boxShadow: "0 0 6px rgba(212,175,55,0.8)",
+                }}
+                animate={{
+                  y: [0, -25, 0],
+                  opacity: [0, 1, 0],
+                  scale: [0.5, 1.3, 0.5],
+                }}
+                transition={{
+                  duration: 3 + i * 0.5,
+                  repeat: Infinity,
+                  delay: i * 0.7,
+                  ease: "easeInOut",
+                }}
+              />
+            ))}
+
           </motion.div>
 
         </div>
