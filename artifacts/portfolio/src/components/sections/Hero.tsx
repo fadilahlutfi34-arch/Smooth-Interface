@@ -60,7 +60,6 @@ export default function Hero() {
       {/* Background glow effects */}
       <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-32 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] pointer-events-none" />
-      
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           
@@ -76,7 +75,7 @@ export default function Hero() {
             </motion.div>
             
             <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl font-heading font-extrabold text-white leading-tight">
-              Hi, I'm <span className="text-gradient">Arka</span> 👋
+              Hi, I'm <span className="text-gradient">Rafa Falah</span> 👋
             </motion.h1>
             
             <motion.div variants={itemVariants} className="h-8 md:h-10">
