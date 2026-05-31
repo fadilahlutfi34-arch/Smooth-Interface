@@ -49,36 +49,45 @@ function Grain() {
 }
 
 function CursorGlow() {
-  const [pos, setPos] = useState({ x: -400, y: -400 });
-  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const m = (e: MouseEvent) => { setPos({ x: e.clientX, y: e.clientY }); setVisible(true); };
-    const l = () => setVisible(false);
-    window.addEventListener("mousemove", m);
+    const m = (e: MouseEvent) => {
+      if (ref.current) {
+        ref.current.style.transform = `translate(${e.clientX - 200}px, ${e.clientY - 200}px)`;
+        ref.current.style.opacity = "1";
+      }
+    };
+    const l = () => { if (ref.current) ref.current.style.opacity = "0"; };
+    window.addEventListener("mousemove", m, { passive: true });
     document.addEventListener("mouseleave", l);
     return () => { window.removeEventListener("mousemove", m); document.removeEventListener("mouseleave", l); };
   }, []);
   return (
-    <motion.div
+    <div
+      ref={ref}
       className="fixed pointer-events-none z-[2]"
-      animate={{ x: pos.x - 250, y: pos.y - 250, opacity: visible ? 1 : 0 }}
-      transition={{ type: "spring", stiffness: 60, damping: 20, mass: 0.5 }}
       style={{
-        width: 500, height: 500, borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(212,175,55,0.04) 0%, rgba(212,175,55,0.02) 40%, transparent 70%)",
+        width: 400, height: 400, borderRadius: "50%", opacity: 0,
+        background: "radial-gradient(circle, rgba(212,175,55,0.05) 0%, rgba(212,175,55,0.02) 40%, transparent 70%)",
+        transition: "transform 0.15s ease-out, opacity 0.3s",
+        willChange: "transform",
       }}
     />
   );
 }
 
-const particles = Array.from({ length: 22 }, (_, i) => ({
-  id: i,
-  x: Math.random() * 100,
-  y: Math.random() * 100,
-  size: Math.random() * 2.5 + 1,
-  duration: Math.random() * 6 + 6,
-  delay: Math.random() * 5,
-}));
+const particles = [
+  { id:0,  x:8,  y:15, size:1.5, duration:8,  delay:0   },
+  { id:1,  x:22, y:72, size:2,   duration:10, delay:1.2 },
+  { id:2,  x:45, y:30, size:1,   duration:7,  delay:2.4 },
+  { id:3,  x:68, y:55, size:2.5, duration:9,  delay:0.8 },
+  { id:4,  x:85, y:20, size:1.5, duration:11, delay:3   },
+  { id:5,  x:33, y:88, size:2,   duration:8,  delay:1.6 },
+  { id:6,  x:78, y:80, size:1,   duration:12, delay:4   },
+  { id:7,  x:12, y:50, size:2,   duration:9,  delay:2   },
+  { id:8,  x:55, y:10, size:1.5, duration:10, delay:3.5 },
+  { id:9,  x:92, y:65, size:1,   duration:7,  delay:0.4 },
+];
 
 export default function AnimatedBackground() {
   return (

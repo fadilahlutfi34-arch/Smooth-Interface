@@ -1,8 +1,28 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import { SiGithub, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 
 const WHATSAPP = "https://wa.me/62895626712490?text=Hello%20Falah%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.";
+
+const BACK_PARTICLES = [
+  { w:2, h:2, left:"15%", top:"20%", dur:2.8, delay:0   },
+  { w:3, h:3, left:"75%", top:"15%", dur:3.2, delay:0.9 },
+  { w:2, h:2, left:"25%", top:"70%", dur:2.5, delay:1.8 },
+  { w:1, h:1, left:"80%", top:"60%", dur:3.5, delay:0.4 },
+  { w:2, h:2, left:"50%", top:"85%", dur:2.9, delay:2.4 },
+  { w:1, h:1, left:"10%", top:"45%", dur:3.1, delay:1.2 },
+  { w:2, h:2, left:"65%", top:"30%", dur:2.6, delay:3   },
+  { w:1, h:1, left:"40%", top:"12%", dur:3.8, delay:0.6 },
+];
+
+const CARD_PARTICLES = [
+  { w:3, h:3, left:"20%", top:"80%", dur:3,   delay:0   },
+  { w:2, h:2, left:"75%", top:"30%", dur:3.5, delay:1   },
+  { w:4, h:4, left:"50%", top:"60%", dur:2.8, delay:2   },
+  { w:2, h:2, left:"30%", top:"20%", dur:4,   delay:0.5 },
+  { w:3, h:3, left:"85%", top:"70%", dur:3.2, delay:3   },
+  { w:2, h:2, left:"10%", top:"50%", dur:2.5, delay:1.5 },
+];
 
 const socials = [
   { icon: SiInstagram, href: "https://www.instagram.com/byflxsign",       label: "Instagram" },
@@ -153,20 +173,14 @@ function RoyalCard() {
             <circle cx="62" cy="12" r="2" fill="#D4AF37" opacity="0.4"/>
           </svg>
 
-          {/* Particle glow dots */}
-          {Array.from({ length: 12 }, (_, i) => (
+          {/* Particle glow dots — fixed positions, no Math.random() in render */}
+          {BACK_PARTICLES.map((p, i) => (
             <motion.div
               key={i}
               className="absolute rounded-full"
-              style={{
-                width: Math.random() * 3 + 1,
-                height: Math.random() * 3 + 1,
-                left: `${10 + Math.random() * 80}%`,
-                top: `${10 + Math.random() * 80}%`,
-                background: "#D4AF37",
-              }}
+              style={{ width: p.w, height: p.h, left: p.left, top: p.top, background: "#D4AF37" }}
               animate={{ opacity: [0, 0.8, 0], scale: [0.5, 1.2, 0.5] }}
-              transition={{ duration: 2 + Math.random() * 2, repeat: Infinity, delay: i * 0.3 }}
+              transition={{ duration: p.dur, repeat: Infinity, delay: p.delay }}
             />
           ))}
         </div>
@@ -186,23 +200,21 @@ const fadeUp = {
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
-
-  const chainX1 = useTransform(mouseX, [0, 1], [-8, 8]);
-  const chainY1 = useTransform(mouseY, [0, 1], [-5, 5]);
-  const handX  = useTransform(mouseX, [0, 1], [-10, 10]);
-  const handY  = useTransform(mouseY, [0, 1], [-8, 8]);
+  const chain1Ref = useRef<HTMLDivElement>(null);
+  const hand1Ref  = useRef<HTMLDivElement>(null);
+  const hand2Ref  = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const move = (e: MouseEvent) => {
-      const w = window.innerWidth, h = window.innerHeight;
-      mouseX.set(e.clientX / w);
-      mouseY.set(e.clientY / h);
+      const cx = (e.clientX / window.innerWidth  - 0.5) * 16;
+      const cy = (e.clientY / window.innerHeight - 0.5) * 12;
+      if (chain1Ref.current) chain1Ref.current.style.transform = `translate(${cx * 0.5}px, ${cy * 0.4}px)`;
+      if (hand1Ref.current)  hand1Ref.current.style.transform  = `translate(${cx * 0.7}px, ${cy * 0.6}px)`;
+      if (hand2Ref.current)  hand2Ref.current.style.transform  = `translate(${cx * -0.6}px, ${cy * 0.5}px)`;
     };
-    window.addEventListener("mousemove", move);
+    window.addEventListener("mousemove", move, { passive: true });
     return () => window.removeEventListener("mousemove", move);
-  }, [mouseX, mouseY]);
+  }, []);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
@@ -358,66 +370,56 @@ export default function Hero() {
             style={{ minHeight: 500 }}
           >
 
-            {/* Chain - top left */}
-            <motion.div
+            {/* Chain - top left — parallax via ref */}
+            <div
+              ref={chain1Ref}
               className="absolute pointer-events-none animate-chain"
-              style={{
-                left: "-5%", top: "2%", width: 50, height: 300,
-                x: chainX1, y: chainY1,
-                opacity: 0.6,
-              }}
+              style={{ left: "-5%", top: "2%", width: 50, height: 300, opacity: 0.6, willChange: "transform" }}
             >
               <ChainSVG />
-            </motion.div>
+            </div>
 
             {/* Chain - top right */}
-            <motion.div
+            <div
               className="absolute pointer-events-none animate-chain-rev"
-              style={{
-                right: "2%", top: "0%", width: 50, height: 280,
-                opacity: 0.5,
-              }}
+              style={{ right: "2%", top: "0%", width: 50, height: 280, opacity: 0.5 }}
             >
               <ChainSVG />
-            </motion.div>
+            </div>
 
             {/* Chain - bottom */}
-            <motion.div
+            <div
               className="absolute pointer-events-none animate-chain"
-              style={{
-                left: "15%", bottom: "-5%", width: 50, height: 200,
-                opacity: 0.4,
-              }}
+              style={{ left: "15%", bottom: "-5%", width: 50, height: 200, opacity: 0.4 }}
             >
               <ChainSVG />
-            </motion.div>
+            </div>
 
-            {/* Shadow hand - left */}
-            <motion.div
+            {/* Shadow hand - left — parallax via ref */}
+            <div
+              ref={hand1Ref}
               className="absolute pointer-events-none animate-hand"
-              style={{
-                left: "-8%", top: "25%", width: 90,
-                x: handX, y: handY,
-              }}
+              style={{ left: "-8%", top: "25%", width: 90, willChange: "transform" }}
             >
               <HandSVG />
-            </motion.div>
+            </div>
 
-            {/* Shadow hand - right */}
-            <motion.div
+            {/* Shadow hand - right — parallax via ref */}
+            <div
+              ref={hand2Ref}
               className="absolute pointer-events-none animate-hand-rev"
-              style={{ right: "-4%", top: "20%", width: 80 }}
+              style={{ right: "-4%", top: "20%", width: 80, willChange: "transform" }}
             >
               <HandSVG flip />
-            </motion.div>
+            </div>
 
             {/* Shadow hand - bottom left */}
-            <motion.div
+            <div
               className="absolute pointer-events-none animate-hand"
               style={{ left: "5%", bottom: "0%", width: 70, opacity: 0.5 }}
             >
               <HandSVG />
-            </motion.div>
+            </div>
 
             {/* Gold ambient glow behind card */}
             <div
@@ -437,30 +439,19 @@ export default function Hero() {
               <RoyalCard />
             </div>
 
-            {/* Gold particles around card */}
-            {Array.from({ length: 6 }, (_, i) => (
+            {/* Gold particles around card — fixed positions */}
+            {CARD_PARTICLES.map((p, i) => (
               <motion.div
                 key={i}
                 className="absolute rounded-full pointer-events-none"
                 style={{
-                  width: Math.random() * 4 + 2,
-                  height: Math.random() * 4 + 2,
-                  left: `${20 + Math.random() * 60}%`,
-                  top: `${10 + Math.random() * 80}%`,
+                  width: p.w, height: p.h,
+                  left: p.left, top: p.top,
                   background: "#D4AF37",
                   boxShadow: "0 0 6px rgba(212,175,55,0.8)",
                 }}
-                animate={{
-                  y: [0, -25, 0],
-                  opacity: [0, 1, 0],
-                  scale: [0.5, 1.3, 0.5],
-                }}
-                transition={{
-                  duration: 3 + i * 0.5,
-                  repeat: Infinity,
-                  delay: i * 0.7,
-                  ease: "easeInOut",
-                }}
+                animate={{ y: [0, -25, 0], opacity: [0, 1, 0], scale: [0.5, 1.3, 0.5] }}
+                transition={{ duration: p.dur, repeat: Infinity, delay: p.delay, ease: "easeInOut" }}
               />
             ))}
 

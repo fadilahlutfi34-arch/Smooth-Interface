@@ -114,44 +114,34 @@ export default function Projects() {
                 className="relative h-44 overflow-hidden"
                 style={{ background: project.accent }}
               >
-                {/* Decorative grid */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-30">
-                  <div className="grid grid-cols-8 grid-rows-6 gap-1 w-full h-full p-4">
-                    {Array.from({ length: 48 }).map((_, j) => (
-                      <motion.div
-                        key={j}
-                        className="rounded-sm"
-                        style={{ background: "rgba(212,175,55,0.2)" }}
-                        animate={{ opacity: [0.2, 0.6, 0.2] }}
-                        transition={{ duration: 3, repeat: Infinity, delay: j * 0.04 }}
-                      />
-                    ))}
-                  </div>
-                </div>
+                {/* Decorative pattern - CSS only, no JS animation */}
+                <div
+                  className="absolute inset-0 opacity-20"
+                  style={{
+                    backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 14px, rgba(212,175,55,0.15) 14px, rgba(212,175,55,0.15) 15px), repeating-linear-gradient(90deg, transparent, transparent 14px, rgba(212,175,55,0.15) 14px, rgba(212,175,55,0.15) 15px)",
+                  }}
+                />
 
-                {/* Royal ornament center */}
+                {/* Royal ornament — CSS spin, no JS animation overhead */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.div
+                  <div
                     className="opacity-20 group-hover:opacity-40 transition-opacity duration-500"
-                    animate={{ rotate: [0, 360] }}
-                    transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                    style={{ animation: "spin-slow 30s linear infinite" }}
                   >
                     <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
                       <circle cx="40" cy="40" r="35" stroke="#D4AF37" strokeWidth="0.5"/>
                       <circle cx="40" cy="40" r="28" stroke="#D4AF37" strokeWidth="0.5"/>
                       <circle cx="40" cy="40" r="5" fill="#D4AF37" opacity="0.5"/>
-                      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-                        <line
-                          key={deg}
-                          x1={40 + 10 * Math.cos((deg * Math.PI) / 180)}
-                          y1={40 + 10 * Math.sin((deg * Math.PI) / 180)}
-                          x2={40 + 28 * Math.cos((deg * Math.PI) / 180)}
-                          y2={40 + 28 * Math.sin((deg * Math.PI) / 180)}
-                          stroke="#D4AF37" strokeWidth="0.5"
-                        />
-                      ))}
+                      <line x1="40" y1="12" x2="40" y2="30" stroke="#D4AF37" strokeWidth="0.5"/>
+                      <line x1="68" y1="40" x2="50" y2="40" stroke="#D4AF37" strokeWidth="0.5"/>
+                      <line x1="40" y1="68" x2="40" y2="50" stroke="#D4AF37" strokeWidth="0.5"/>
+                      <line x1="12" y1="40" x2="30" y2="40" stroke="#D4AF37" strokeWidth="0.5"/>
+                      <line x1="60" y1="20" x2="47" y2="33" stroke="#D4AF37" strokeWidth="0.5"/>
+                      <line x1="60" y1="60" x2="47" y2="47" stroke="#D4AF37" strokeWidth="0.5"/>
+                      <line x1="20" y1="60" x2="33" y2="47" stroke="#D4AF37" strokeWidth="0.5"/>
+                      <line x1="20" y1="20" x2="33" y2="33" stroke="#D4AF37" strokeWidth="0.5"/>
                     </svg>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Hover overlay */}
